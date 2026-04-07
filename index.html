@@ -57,7 +57,6 @@
 
     <!-- Header Azul Marino y Oro -->
     <header class="bg-[#0f172a] border-b-4 border-[#eab308] text-white shadow-lg relative overflow-hidden">
-        <!-- Decoración de fondo -->
         <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-[#1e3a8a] opacity-20"></div>
         <div class="container mx-auto px-4 py-4 sm:py-6 relative z-10">
             <div class="flex items-center space-x-3 sm:space-x-4">
@@ -143,6 +142,7 @@
                     <button onclick="calculateResult()" class="col-span-5 bg-[#eab308] hover:bg-[#facc15] text-[#0f172a] py-3 sm:py-4 mt-1 sm:mt-2 rounded-lg font-bold text-xl sm:text-2xl shadow-lg">=</button>
                 </div>
             </div>
+            <p class="text-center text-slate-500 text-sm mt-4">Calculadora lista para uso general. Funciones trigonométricas utilizan Radianes.</p>
         </div>
 
         <!-- MÓDULO 1: SUCESIONES -->
@@ -153,7 +153,8 @@
                     <div class="space-y-3 sm:space-y-4">
                         <div>
                             <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Término general <i>a<sub>n</sub></i></label>
-                            <input type="text" id="suc-formula" value="(-1)^n / n" class="w-full px-3 sm:px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#eab308] focus:border-[#1e3a8a] font-mono text-base sm:text-lg" placeholder="ej: (2n+1)/n">
+                            <input type="text" id="suc-formula" value="(-1)^n / n" class="w-full px-3 sm:px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#eab308] focus:border-[#1e3a8a] font-mono text-base sm:text-lg" placeholder="ej: (2*n+1)/n">
+                            <p class="text-xs text-slate-500 mt-1">Utilice 'n' como variable. Ej: <code>(-1)^n</code>, <code>2*n</code>.</p>
                         </div>
                         <div>
                             <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Mostrar n términos</label>
@@ -210,6 +211,7 @@
                                 <span class="text-xl sm:text-2xl text-[#eab308] mr-2 sm:mr-3 font-serif">∑</span>
                                 <input type="text" id="ser-formula" value="1/(k^2)" class="w-full px-3 sm:px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#eab308] focus:border-[#1e3a8a] font-mono text-base sm:text-lg" placeholder="ej: 1/(2^k)">
                             </div>
+                            <p class="text-xs text-slate-500 mt-1">Suma desde k=1 hasta ∞. Use 'k' como variable.</p>
                         </div>
                         <button onclick="analizarSerie()" class="btn-oro w-full py-2 sm:py-3 font-bold rounded-lg uppercase tracking-wide text-xs sm:text-sm">Evaluar y Graficar Sumas</button>
                         <div id="ser-error" class="hidden text-red-600 font-medium text-xs sm:text-sm mt-2"><i class="fa-solid fa-circle-exclamation mr-1"></i> <span id="ser-error-msg"></span></div>
@@ -327,7 +329,7 @@
                             <ul class="space-y-1 sm:space-y-2 text-xs sm:text-sm text-slate-700">
                                 <li>• Error absoluto en x: <strong id="res-pot-err-abs" class="text-[#1e3a8a]">0</strong></li>
                                 <li>• Tolerancia deseada (ε): <strong id="res-pot-err-eps" class="text-[#1e3a8a]">0</strong></li>
-                                <li>• Grado mínimo sugerido para que |R<sub>n</sub>(x)| &lt; ε : <span id="res-pot-err-grado" class="font-bold text-base sm:text-lg bg-[#eab308] text-[#0f172a] px-2 py-0.5 rounded ml-1">n = ?</span></li>
+                                <li>• Grado mínimo sugerido para que |R<sub>n</sub>(x)| < ε : <span id="res-pot-err-grado" class="font-bold text-base sm:text-lg bg-[#eab308] text-[#0f172a] px-2 py-0.5 rounded ml-1">n = ?</span></li>
                             </ul>
                         </div>
                     </div>
@@ -374,27 +376,17 @@
         displayInput.addEventListener('input', previewResult);
 
         function appendCalc(val) {
-            const start = displayInput.selectionStart;
-            const end = displayInput.selectionEnd;
-            const currentVal = displayInput.value;
-            displayInput.value = currentVal.substring(0, start) + val + currentVal.substring(end);
-            displayInput.focus();
-            displayInput.setSelectionRange(start + val.length, start + val.length);
+            displayInput.value += val;
             previewResult();
         }
 
         function clearCalc() {
-            displayInput.value = ''; resultDiv.innerText = ''; displayInput.focus();
+            displayInput.value = ''; 
+            resultDiv.innerText = ''; 
         }
 
         function deleteCalc() {
-            const start = displayInput.selectionStart;
-            if (start > 0) {
-                const currentVal = displayInput.value;
-                displayInput.value = currentVal.substring(0, start - 1) + currentVal.substring(start);
-                displayInput.focus();
-                displayInput.setSelectionRange(start - 1, start - 1);
-            }
+            displayInput.value = displayInput.value.slice(0, -1);
             previewResult();
         }
 
@@ -438,10 +430,14 @@
                 const termsDiv = document.getElementById('res-suc-list');
                 termsDiv.innerHTML = ''; 
                 
+                let isAcotada = true;
+
                 for (let i = 1; i <= numTerms; i++) {
                     const val = evalN(i);
                     x_vals.push(i);
                     y_vals.push(Math.abs(val) > 1e6 ? null : val); 
+
+                    if (Math.abs(val) > 1e6) isAcotada = false;
 
                     const span = document.createElement('span');
                     span.className = 'px-2 sm:px-3 py-1 bg-white border border-slate-200 rounded text-xs sm:text-sm font-mono text-[#0f172a]';
@@ -451,22 +447,27 @@
 
                 let isCreciente = true, isDecreciente = true;
                 for (let i = 1; i < Math.min(100, numTerms-1); i++) {
-                    if (y_vals[i] > y_vals[i-1]) isDecreciente = false;
-                    if (y_vals[i] < y_vals[i-1]) isCreciente = false;
+                    if (y_vals[i] !== null && y_vals[i-1] !== null) {
+                        if (y_vals[i] > y_vals[i-1]) isDecreciente = false;
+                        if (y_vals[i] < y_vals[i-1]) isCreciente = false;
+                    }
                 }
                 let monotonia = (isCreciente && !isDecreciente) ? "Creciente" : (isDecreciente && !isCreciente) ? "Decreciente" : (isCreciente && isDecreciente) ? "Constante" : "No monótona";
                 document.getElementById('res-suc-monotonia').innerText = monotonia;
 
                 const v1000 = evalN(1000), v1001 = evalN(1001), v5000 = evalN(5000);
-                let convergencia = "Divergente", limite = "No existe", isAcotada = true;
+                let convergencia = "Divergente", limite = "No existe";
                 
-                if (Math.abs(v5000) > 1e10) {
-                    convergencia = "Divergente a ∞"; isAcotada = false;
+                if (!isAcotada || Math.abs(v5000) > Math.abs(v1000) * 1.5) {
+                    convergencia = "Divergente a ∞"; 
+                    isAcotada = false;
                 } else if (Math.abs(v5000 - v1000) < 1e-4 && Math.abs(v1001 - v1000) < 1e-5) {
-                    convergencia = "Convergente"; limite = Number(v5000.toFixed(4));
+                    convergencia = "Convergente"; 
+                    limite = Number(v5000.toFixed(4));
                 } else {
                     convergencia = "Divergente (Oscila)";
                 }
+                
                 document.getElementById('res-suc-acotada').innerText = isAcotada ? "Es Acotada" : "No Acotada";
                 document.getElementById('res-suc-convergencia').innerText = convergencia;
                 document.getElementById('res-suc-limite').innerText = limite;
@@ -518,7 +519,7 @@
                         else if (L > 1.01) { converge = false; justificacion = `Criterio de la Razón: L=${L.toFixed(3)} > 1. Diverge.`; }
                         else {
                             let s1=0, s2=0; for(let i=1;i<=1000;i++) s1+=evalK(i); for(let i=1001;i<=2000;i++) s2+=evalK(i);
-                            if(Math.abs(s2)<1e-2) { converge=true; tipo="Serie p"; justificacion="Razón inconclusa, pero sumas parciales se estabilizan."; }
+                            if(Math.abs(s2)<1e-2) { converge=true; tipo="Serie p"; justificacion="Razón inconclusa (L≈1), pero sumas parciales se estabilizan."; }
                             else { converge=false; justificacion="Razón inconclusa, sumas parciales no acotadas (crecen)."; }
                         }
                     }
@@ -644,7 +645,10 @@
                 showResults('pot');
 
                 const x_vals_graph = [], y_real_graph = [], y_aprox_graph = [];
-                const plot_start = c - 5, plot_end = c + 5, step = 0.1;
+                const marginRange = Math.max(5, Math.abs(x_val - c) + 2); 
+                const plot_start = c - marginRange;
+                const plot_end = c + marginRange;
+                const step = (plot_end - plot_start) / 100;
                 
                 for(let x = plot_start; x <= plot_end; x += step) {
                     x_vals_graph.push(x);
@@ -670,7 +674,11 @@
                     autosize: true
                 }, { responsive: true, displayModeBar: false });
 
-            } catch (err) { showError('pot', 'Error matemático. Verifique la función y centro.'); }
+            } catch (err) { 
+                let msg = 'Error matemático. Verifique la función y el centro.';
+                if(err.message && err.message.includes('derivative')) msg = 'Esta función no soporta derivación simbólica. Usa polinomios, sen, cos, log, exp.';
+                showError('pot', msg); 
+            }
         }
     </script>
 </body>
