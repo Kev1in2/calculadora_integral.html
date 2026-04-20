@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora Matemática Integral - UPES</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Math.js para cálculos simbólicos -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
-    <!-- Plotly.js para las gráficas interactivas -->
     <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -55,7 +51,6 @@
 </head>
 <body class="bg-slate-50 font-sans text-slate-800 min-h-screen">
 
-    <!-- Header Azul Marino y Oro -->
     <header class="bg-[#0f172a] border-b-4 border-[#eab308] text-white shadow-lg relative overflow-hidden">
         <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-[#1e3a8a] opacity-20"></div>
         <div class="container mx-auto px-4 py-4 sm:py-6 relative z-10">
@@ -72,7 +67,6 @@
         </div>
     </header>
 
-    <!-- Navegación de Pestañas -->
     <div class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-20">
         <div class="container mx-auto px-4">
             <div class="flex space-x-1 overflow-x-auto hide-scrollbar pb-1 pt-1">
@@ -92,10 +86,8 @@
         </div>
     </div>
 
-    <!-- Contenido Principal -->
     <main class="container mx-auto px-4 py-6 sm:py-8">
         
-        <!-- MÓDULO 0: CALCULADORA CIENTÍFICA -->
         <div id="tab-cientifica" class="fade-in max-w-3xl mx-auto">
             <div class="bg-[#0f172a] p-4 sm:p-6 rounded-2xl shadow-2xl border border-slate-700">
                 <div class="bg-[#f8fafc] p-3 sm:p-4 rounded-xl mb-4 sm:mb-6 shadow-inner border-4 border-[#cbd5e1]">
@@ -145,7 +137,6 @@
             <p class="text-center text-slate-500 text-sm mt-4">Calculadora lista para uso general. Funciones trigonométricas utilizan Radianes.</p>
         </div>
 
-        <!-- MÓDULO 1: SUCESIONES -->
         <div id="tab-sucesiones" class="hidden fade-in grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
             <div class="lg:col-span-1 space-y-4 sm:space-y-6">
                 <div class="bg-white p-4 sm:p-6 rounded-xl shadow-md border-t-4 border-[#1e3a8a]">
@@ -185,7 +176,6 @@
                             <div class="result-card highlight p-3 sm:p-4"><h4 class="text-[10px] sm:text-xs font-bold uppercase text-slate-500 mb-1">Límite (L)</h4><p id="res-suc-limite" class="text-base sm:text-lg font-bold text-[#eab308]">-</p></div>
                         </div>
 
-                        <!-- Gráfica de Sucesión -->
                         <div class="border border-slate-200 rounded-lg p-1 sm:p-2 bg-slate-50 mb-4 sm:mb-6 shadow-inner w-full overflow-hidden">
                             <div id="plot-suc" class="plot-container h-64 sm:h-[350px]"></div>
                         </div>
@@ -199,7 +189,6 @@
             </div>
         </div>
 
-        <!-- MÓDULO 2: SERIES INFINITAS -->
         <div id="tab-series" class="hidden fade-in grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
             <div class="lg:col-span-1 space-y-4 sm:space-y-6">
                 <div class="bg-white p-4 sm:p-6 rounded-xl shadow-md border-t-4 border-[#1e3a8a]">
@@ -241,7 +230,6 @@
                             <div class="result-card highlight p-3 sm:p-4"><h4 id="res-ser-suma-lbl" class="text-[10px] sm:text-xs font-bold uppercase text-slate-500 mb-1">Suma</h4><p id="res-ser-suma" class="text-base sm:text-lg font-bold text-[#eab308]">-</p></div>
                         </div>
 
-                        <!-- Gráfica de Sumas Parciales -->
                         <div class="border border-slate-200 rounded-lg p-1 sm:p-2 bg-slate-50 shadow-inner w-full overflow-hidden">
                             <h4 class="text-center text-xs sm:text-sm font-bold text-[#1e3a8a] mt-2">Evolución de las Sumas Parciales (S<sub>n</sub>)</h4>
                             <div id="plot-ser" class="plot-container h-64 sm:h-[350px]"></div>
@@ -251,7 +239,6 @@
             </div>
         </div>
 
-        <!-- MÓDULO 3: SERIES DE POTENCIAS -->
         <div id="tab-potencias" class="hidden fade-in grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
             <div class="lg:col-span-4 space-y-4 sm:space-y-6">
                 <div class="bg-white p-4 sm:p-6 rounded-xl shadow-md border-t-4 border-[#1e3a8a]">
@@ -307,7 +294,6 @@
                             <span id="res-pot-centro-badge" class="px-3 py-1 bg-[#1e3a8a] text-[#eab308] text-xs font-bold rounded-full">Centro c = 0</span>
                         </div>
 
-                        <!-- Gráfica de Taylor vs Función Real -->
                         <div class="border border-slate-200 rounded-lg p-1 sm:p-2 bg-slate-50 mb-4 sm:mb-6 shadow-inner w-full overflow-hidden">
                             <div id="plot-pot" class="plot-container h-64 sm:h-[400px]"></div>
                         </div>
@@ -338,7 +324,6 @@
         </div>
     </main>
 
-    <!-- JavaScript -->
     <script>
         // Utilidades UI
         function switchTab(tabId) {
@@ -414,15 +399,18 @@
         }
 
         /* =========================================================
-           1. SUCESIONES INFINITAS (con gráfica)
+           1. SUCESIONES INFINITAS
            ========================================================= */
         function analizarSucesion() {
             hideError('suc');
-            const formula = document.getElementById('suc-formula').value;
+            
+            // Sanitización: Convertir todo a minúsculas y reemplazar k/x por n
+            let formulaRaw = document.getElementById('suc-formula').value.toLowerCase();
+            const formula = formulaRaw.replace(/[kx]/g, 'n'); 
             const numTerms = parseInt(document.getElementById('suc-terms').value);
 
             try {
-                const code = math.compile(math.parse(formula));
+                const code = math.compile(formula);
                 const evalN = (n) => code.evaluate({ n: n });
 
                 const x_vals = [];
@@ -486,18 +474,24 @@
                     autosize: true
                 }, { responsive: true, displayModeBar: false });
 
-            } catch (err) { showError('suc', 'Expresión inválida. Use "n". Ej: (-1)^n / n'); }
+            } catch (err) { 
+                console.error("Error en Sucesiones:", err);
+                showError('suc', 'Error en la expresión: ' + err.message); 
+            }
         }
 
         /* =========================================================
-           2. SERIES INFINITAS (con gráfica de Sumas Parciales)
+           2. SERIES INFINITAS
            ========================================================= */
         function analizarSerie() {
             hideError('ser');
-            const formula = document.getElementById('ser-formula').value;
+            
+            // Sanitización: Convertir todo a minúsculas y reemplazar n/x por k
+            let formulaRaw = document.getElementById('ser-formula').value.toLowerCase();
+            const formula = formulaRaw.replace(/[nx]/g, 'k');
 
             try {
-                const code = math.compile(math.parse(formula));
+                const code = math.compile(formula);
                 const evalK = (k) => code.evaluate({ k: k });
 
                 let a1 = evalK(1), a2 = evalK(2), a3 = evalK(3);
@@ -580,15 +574,22 @@
                     autosize: true
                 }, { responsive: true, displayModeBar: false });
 
-            } catch (err) { showError('ser', 'Error en término. Use "k".'); }
+            } catch (err) { 
+                console.error("Error en Series:", err);
+                showError('ser', 'Error en la expresión: ' + err.message); 
+            }
         }
 
         /* =========================================================
-           3. SERIES DE POTENCIAS (con gráfica Taylor vs f(x))
+           3. SERIES DE POTENCIAS
            ========================================================= */
         function calcularTaylor() {
             hideError('pot');
-            const formula = document.getElementById('pot-formula').value;
+            
+            // Sanitización: Prevenir que mayúsculas rompan Math.js
+            let formulaRaw = document.getElementById('pot-formula').value.toLowerCase();
+            const formula = formulaRaw.replace(/[nk]/g, 'x'); // Forzamos a que usen x
+            
             const c = parseFloat(document.getElementById('pot-center').value);
             const n = parseInt(document.getElementById('pot-degree').value);
             const x_val = parseFloat(document.getElementById('pot-x').value);
@@ -675,7 +676,8 @@
                 }, { responsive: true, displayModeBar: false });
 
             } catch (err) { 
-                let msg = 'Error matemático. Verifique la función y el centro.';
+                console.error("Error en Taylor:", err);
+                let msg = 'Error matemático: ' + err.message;
                 if(err.message && err.message.includes('derivative')) msg = 'Esta función no soporta derivación simbólica. Usa polinomios, sen, cos, log, exp.';
                 showError('pot', msg); 
             }
